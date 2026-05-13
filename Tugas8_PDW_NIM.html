@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sengoku Basara – Kelompok Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --crimson:   #c0392b;
+      --gold:      #d4a017;
+      --gold-light:#f0c040;
+      --dark:      #0a0a0f;
+      --dark2:     #111118;
+      --dark3:     #1a1a26;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark);
+      color: #e8dcc8;
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 1.1rem;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(8,8,14,.92) !important;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212,160,23,.25);
+      padding: .9rem 0;
+      position: sticky; top:0; z-index:1000;
+    }
+    .navbar-brand {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.3rem;
+      color: var(--gold) !important;
+      letter-spacing:.05em;
+      text-shadow: 0 0 20px rgba(212,160,23,.6);
+    }
+    .navbar-brand span { color: var(--crimson); }
+    .nav-link {
+      font-family: 'Cinzel', serif;
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #ccc !important;
+      transition: color .2s;
+      padding: .5rem 1rem !important;
+      position: relative;
+    }
+    .nav-link::after {
+      content:''; position:absolute; bottom:0; left:50%; right:50%;
+      height:1px; background:var(--gold);
+      transition: left .3s, right .3s;
+    }
+    .nav-link:hover { color: var(--gold-light) !important; }
+    .nav-link:hover::after { left:1rem; right:1rem; }
+    .navbar-toggler { border-color: rgba(212,160,23,.4); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* ── CAROUSEL ── */
+    .carousel-item { height: 88vh; min-height: 500px; }
+    .carousel-item img {
+      width:100%; height:100%; object-fit:cover;
+      filter: brightness(.5) saturate(1.1);
+    }
+    .carousel-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(160deg, rgba(192,57,43,.15) 0%, rgba(0,0,0,.4) 50%, rgba(0,0,0,.85) 100%);
+    }
+    .carousel-caption {
+      bottom: 50%; transform: translateY(50%);
+      text-align:left; left:8%; right:auto; max-width:600px;
+    }
+    .carousel-caption .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size:.75rem; letter-spacing:.4em; text-transform:uppercase;
+      color: var(--gold); display:block; margin-bottom:.8rem;
+    }
+    .carousel-caption h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem,5vw,3.6rem);
+      line-height:1.1; color:#fff;
+      text-shadow: 0 2px 30px rgba(0,0,0,.8);
+      margin-bottom:1rem;
+    }
+    .carousel-caption p {
+      font-size:1.15rem; color:rgba(255,255,255,.8);
+      margin-bottom:1.8rem; line-height:1.65;
+    }
+    .btn-basara {
+      background: linear-gradient(135deg, var(--crimson), #8e0000);
+      color:#fff; border:none;
+      font-family:'Cinzel',serif; font-size:.82rem; letter-spacing:.18em;
+      text-transform:uppercase; padding:.8rem 2.2rem;
+      clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(192,57,43,.5);
+      text-decoration:none; display:inline-block;
+    }
+    .btn-basara:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(192,57,43,.7);
+      color:#fff;
+    }
+    .btn-basara-outline {
+      background: transparent; color: var(--gold);
+      border: 1px solid var(--gold);
+      font-family:'Cinzel',serif; font-size:.82rem; letter-spacing:.18em;
+      text-transform:uppercase; padding:.8rem 2.2rem;
+      clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+      transition: all .2s; text-decoration:none; display:inline-block;
+    }
+    .btn-basara-outline:hover { background: var(--gold); color:#111; }
+    .carousel-indicators button {
+      width:30px; height:3px; border-radius:0;
+      background: var(--gold); opacity:.4;
+    }
+    .carousel-indicators .active { opacity:1; width:50px; }
+
+    /* ── SECTIONS ── */
+    section { position:relative; z-index:1; }
+    .section-heading {
+      font-family:'Cinzel Decorative',serif;
+      font-size: clamp(1.6rem,3vw,2.4rem);
+      color: var(--gold); text-align:center; margin-bottom:.5rem;
+      text-shadow: 0 0 30px rgba(212,160,23,.3);
+    }
+    .section-sub {
+      text-align:center; color:rgba(255,255,255,.5);
+      font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.3em;
+      text-transform:uppercase; margin-bottom:3rem;
+    }
+    .divider-sword {
+      display:flex; align-items:center; justify-content:center; gap:1rem;
+      margin:1rem auto 3rem; max-width:400px;
+    }
+    .divider-sword::before,.divider-sword::after {
+      content:''; flex:1; height:1px;
+      background:linear-gradient(to right,transparent,var(--gold));
+    }
+    .divider-sword::after { background:linear-gradient(to left,transparent,var(--gold)); }
+    .divider-sword i { color:var(--gold); font-size:1.2rem; }
+
+    /* ── JUMBOTRON ── */
+    .jumbotron-basara {
+      background: linear-gradient(135deg, rgba(192,57,43,.12), rgba(212,160,23,.06));
+      border: 1px solid rgba(212,160,23,.2); padding:3rem 3.5rem;
+      position:relative; overflow:hidden;
+    }
+    .jumbotron-basara::before {
+      content:'武'; position:absolute; right:-20px; top:-30px;
+      font-size:14rem; color:rgba(212,160,23,.04);
+      font-family:'Cinzel Decorative',serif; pointer-events:none; line-height:1;
+    }
+    .jumbotron-basara h1 {
+      font-family:'Cinzel Decorative',serif; color:#fff;
+      font-size:clamp(1.8rem,3vw,2.6rem); margin-bottom:1.2rem;
+    }
+    .jumbotron-basara p { color:rgba(255,255,255,.75); line-height:1.8; margin-bottom:1.8rem; }
+
+    /* ── CHAR CARDS ── */
+    .char-card {
+      background: var(--dark3); border: 1px solid rgba(212,160,23,.15);
+      overflow:hidden; position:relative; transition: transform .3s, box-shadow .3s;
+      clip-path: polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);
+      height:100%;
+    }
+    .char-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(192,57,43,.3), 0 0 0 1px rgba(212,160,23,.3);
+    }
+    .char-card img {
+      width:100%; height:320px; object-fit:cover; object-position: top center;
+      filter: saturate(1.2); transition: transform .4s;
+    }
+    .char-card:hover img { transform: scale(1.06); }
+    .char-card-body { padding:1.4rem 1.6rem; }
+    .char-card-body .clan {
+      font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.3em;
+      text-transform:uppercase; color:var(--gold); display:block; margin-bottom:.3rem;
+    }
+    .char-card-body h5 { font-family:'Cinzel',serif; font-size:1.2rem; color:#fff; margin-bottom:.5rem; }
+    .char-card-body p { color:rgba(255,255,255,.6); font-size:.95rem; line-height:1.6; }
+    .char-tag {
+      display:inline-block;
+      background:rgba(192,57,43,.2); color:var(--crimson);
+      border:1px solid rgba(192,57,43,.4);
+      font-family:'Cinzel',serif; font-size:.65rem; letter-spacing:.15em;
+      padding:.2rem .7rem; margin-top:.8rem; text-transform:uppercase;
+    }
+
+    /* ── FEATURE BOXES ── */
+    .feat-box {
+      text-align:center; padding:2rem 1.5rem;
+      border:1px solid rgba(212,160,23,.1);
+      background: rgba(255,255,255,.02);
+      transition: border-color .3s, background .3s; height:100%;
+    }
+    .feat-box:hover { border-color: rgba(212,160,23,.4); background: rgba(212,160,23,.04); }
+    .feat-icon {
+      width:60px; height:60px; margin:0 auto 1.2rem;
+      background: linear-gradient(135deg, rgba(192,57,43,.25), rgba(212,160,23,.15));
+      border:1px solid rgba(212,160,23,.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; color:var(--gold);
+      clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    }
+    .feat-box h6 { font-family:'Cinzel',serif; font-size:.9rem; color:#fff; margin-bottom:.6rem; }
+    .feat-box p { color:rgba(255,255,255,.55); font-size:.9rem; line-height:1.6; }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display:grid; grid-template-columns: repeat(3,1fr);
+      grid-template-rows: 220px 220px; gap:10px;
+    }
+    .gallery-grid .g-item { overflow:hidden; position:relative; border: 1px solid rgba(212,160,23,0.3); }
+    .gallery-grid .g-item:first-child { grid-row: span 2; }
+    .gallery-grid .g-item img {
+      width:100%; height:100%; object-fit:cover;
+      filter:saturate(1.1) brightness(.85); transition: transform .4s, filter .4s;
+    }
+    .gallery-grid .g-item:hover img { transform:scale(1.08); filter:saturate(1.4) brightness(1); }
+    @media(max-width:768px){
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .gallery-grid .g-item:first-child { grid-row:span 1; }
+      .gallery-grid .g-item img { height:180px; }
+    }
+
+    /* ── CTA ── */
+    #cta {
+      padding:5rem 0;
+      background: linear-gradient(135deg, rgba(192,57,43,.18), rgba(10,10,15,1));
+      border-top:1px solid rgba(192,57,43,.25); border-bottom:1px solid rgba(192,57,43,.25);
+      text-align:center;
+    }
+    #cta h2 {
+      font-family:'Cinzel Decorative',serif;
+      font-size:clamp(1.8rem,4vw,3rem); color:#fff; margin-bottom:1rem;
+    }
+    #cta p { color:rgba(255,255,255,.6); max-width:560px; margin:0 auto 2rem; }
+
+    /* ── FOOTER ── */
+    footer { background: rgba(4,4,8,1); border-top:1px solid rgba(212,160,23,.15); padding:3.5rem 0 1.5rem; }
+    footer h5 {
+      font-family:'Cinzel',serif; font-size:.85rem; letter-spacing:.25em;
+      text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem;
+    }
+    footer p, footer a { color:rgba(255,255,255,.45); font-size:.95rem; text-decoration:none; }
+    footer a:hover { color:var(--gold); }
+    footer .social-icon {
+      width:36px; height:36px; border:1px solid rgba(212,160,23,.3);
+      display:inline-flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,.5); font-size:.85rem; transition: all .2s; margin-right:.5rem;
+    }
+    footer .social-icon:hover { background:var(--gold); color:#111; border-color:var(--gold); }
+    .footer-brand { font-family:'Cinzel Decorative',serif; font-size:1.4rem; color:var(--gold); }
+    .footer-brand span { color:var(--crimson); }
+    .footer-copy {
+      border-top:1px solid rgba(255,255,255,.06); padding-top:1.5rem; margin-top:2.5rem;
+      text-align:center; color:rgba(255,255,255,.25);
+      font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.15em;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity:0; transform:translateY(30px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity:1; transform:none; }
+    .reveal-delay-1 { transition-delay:.1s; }
+    .reveal-delay-2 { transition-delay:.22s; }
+    .reveal-delay-3 { transition-delay:.34s; }
+    .reveal-delay-4 { transition-delay:.46s; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">SENGOKU<span>BASARA</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#characters">Characters</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cta">Contact</a></li>
+      </ul>
+      <form class="d-flex ms-3">
+        <input class="form-control me-2" type="search" placeholder="Search..."
+          style="background:rgba(255,255,255,.07);border:1px solid rgba(212,160,23,.3);color:#fff;border-radius:0;font-size:.85rem;">
+        <button class="btn btn-basara" type="submit" style="clip-path:none;padding:.45rem 1.2rem;">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO CAROUSEL ═══ -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5500">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="https://images6.alphacoders.com/464/464871.jpg" alt="Date Masamune">
+      <div class="carousel-overlay"></div>
+      <div class="carousel-caption">
+        <span class="eyebrow">⚔ Sengoku Era · 戦国時代</span>
+        <h2>Date Masamune<br>— The One-Eyed Dragon</h2>
+        <p>Warlord of Ōshū, master of six swords. His ferocity on the battlefield is unmatched across the land.</p>
+        <a href="#characters" class="btn btn-basara me-3">Meet the Warriors</a>
+        <a href="#gallery" class="btn btn-basara-outline">View Gallery</a>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://images4.alphacoders.com/202/202353.jpg" alt="Sanada Yukimura">
+      <div class="carousel-overlay"></div>
+      <div class="carousel-caption">
+        <span class="eyebrow">⚔ The Tiger · 虎将軍</span>
+        <h2>Sanada Yukimura<br>— Blazing Spearman</h2>
+        <p>Faithful retainer of Takeda Shingen, wielding twin spears with the ferocity of raging fire.</p>
+        <a href="#characters" class="btn btn-basara me-3">Meet the Warriors</a>
+        <a href="#about" class="btn btn-basara-outline">Our Story</a>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://wallpapers.com/images/featured/sengoku-basara-90514i1h5m0m8771.jpg" alt="Battlefield">
+      <div class="carousel-overlay"></div>
+      <div class="carousel-caption">
+        <span class="eyebrow">⚔ The Demon King · 魔王</span>
+        <h2>Oda Nobunaga<br>— Lord of Darkness</h2>
+        <p>He who seeks to rule all under heaven through darkness and iron will. The ultimate Demon King.</p>
+        <a href="#characters" class="btn btn-basara me-3">Meet the Warriors</a>
+        <a href="#cta" class="btn btn-basara-outline">Join the Clan</a>
+      </div>
+    </div>
+
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="py-5" style="background:var(--dark2);border-top:1px solid rgba(212,160,23,.1);">
+  <div class="container py-3">
+    <div class="jumbotron-basara reveal">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <h1>Selamat Datang di<br>Dunia Sengoku Basara!</h1>
+          <p>Sengoku Basara adalah seri game action legendaris dari Capcom yang mengambil latar era Sengoku Jepang. Karakter-karakter historis dibesarkan menjadi pahlawan epik penuh kharisma. Setiap pertarungan adalah pengalaman sinematik yang tak terlupakan — pilih klanmu dan ukir namamu dalam sejarah!</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#characters" class="btn btn-basara">Jelajahi Karakter</a>
+            <a href="#features" class="btn btn-basara-outline">Fitur Game</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="row g-3 text-center">
+            <div class="col-4">
+              <div style="border:1px solid rgba(212,160,23,.25);padding:1.4rem .8rem;background:rgba(212,160,23,.05);">
+                <div style="font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--gold);">40+</div>
+                <div style="font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.12em;color:rgba(255,255,255,.45);text-transform:uppercase;margin-top:.3rem;">Characters</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div style="border:1px solid rgba(212,160,23,.25);padding:1.4rem .8rem;background:rgba(212,160,23,.05);">
+                <div style="font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--crimson);">7</div>
+                <div style="font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.12em;color:rgba(255,255,255,.45);text-transform:uppercase;margin-top:.3rem;">Games</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div style="border:1px solid rgba(212,160,23,.25);padding:1.4rem .8rem;background:rgba(212,160,23,.05);">
+                <div style="font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--gold);">2M+</div>
+                <div style="font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.12em;color:rgba(255,255,255,.45);text-transform:uppercase;margin-top:.3rem;">Fans</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHARACTERS ═══ -->
+<section id="characters" style="background:var(--dark);padding:5rem 0;">
+  <div class="container">
+    <h2 class="section-heading reveal">Para Pejuang Legendaris</h2>
+    <p class="section-sub reveal">Pilih Jagoanmu · 戦士たち</p>
+    <div class="divider-sword reveal"><i class="fas fa-khanda"></i></div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+        <div class="char-card">
+          <img src="https://i.pinimg.com/736x/87/03/92/8703923c0384897f26190e290885f818.jpg" alt="Date Masamune">
+          <div class="char-card-body">
+            <span class="clan">Klan Date · 伊達</span>
+            <h5>Date Masamune</h5>
+            <p>Si Naga Bermata Satu dari Ōshū. Bertarung dengan enam pedang sembari berteriak "Let's Party!"</p>
+            <span class="char-tag"><i class="fas fa-star me-1"></i>Swordsman</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+        <div class="char-card">
+          <img src="https://i.pinimg.com/originals/a0/0c/33/a00c33d80a91176b533e4f738f61536f.jpg" alt="Sanada Yukimura">
+          <div class="char-card-body">
+            <span class="clan">Klan Takeda · 武田</span>
+            <h5>Sanada Yukimura</h5>
+            <p>Tombak kembar menyala bak api. Setia kepada Shingen-sama sampai titik darah penghabisan.</p>
+            <span class="char-tag" style="color:#e74c3c;border-color:rgba(231,76,60,.4);background:rgba(231,76,60,.1);">
+              <i class="fas fa-fire me-1"></i>Spearman
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+        <div class="char-card">
+          <img src="https://static.wikia.nocookie.net/sengokubasara/images/5/52/Uesugi_Kenshin_%28SB4%29.png/revision/latest?cb=20140212080708" alt="Uesugi Kenshin" style="background:#2c3e50;">
+          <div class="char-card-body">
+            <span class="clan">Klan Uesugi · 上杉</span>
+            <h5>Uesugi Kenshin</h5>
+            <p>Dewa Perang dari Echigo. Gerakannya begitu cepat hingga tampak seperti angin yang tak terlihat.</p>
+            <span class="char-tag" style="color:#3498db;border-color:rgba(52,152,219,.4);background:rgba(52,152,219,.1);">
+              <i class="fas fa-wind me-1"></i>War God
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-4">
+        <div class="char-card">
+          <img src="https://static.wikia.nocookie.net/sengokubasara/images/4/4b/Mitsunari_ishida_render.png/revision/latest?cb=20140306141314" alt="Ishida Mitsunari" style="background:#3d1a4d;">
+          <div class="char-card-body">
+            <span class="clan">Klan Toyotomi · 豊臣</span>
+            <h5>Ishida Mitsunari</h5>
+            <p>Loyal sepenuh hati kepada Lord Hideyoshi. Kemarahannya adalah senjata paling berbahaya.</p>
+            <span class="char-tag" style="color:#9b59b6;border-color:rgba(155,89,182,.4);background:rgba(155,89,182,.1);">
+              <i class="fas fa-bolt me-1"></i>Avenger
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery" style="background:var(--dark2);padding:5rem 0;border-top:1px solid rgba(212,160,23,.08);">
+  <div class="container">
+    <h2 class="section-heading reveal">Galeri Pertempuran</h2>
+    <p class="section-sub reveal">Momen-momen Epik · 戦場の記録</p>
+    <div class="divider-sword reveal"><i class="fas fa-torii-gate"></i></div>
+    <div class="gallery-grid reveal">
+      <div class="g-item">
+        <img src="https://images.hdqwalls.com/download/sengoku-basara-4-sumeragi-8p-1920x1080.jpg" alt="Basara Battle">
+      </div>
+      <div class="g-item">
+        <img src="https://vignette.wikia.nocookie.net/sengokubasara/images/1/18/Basara_4_Stage.jpg/revision/latest?cb=20130919130713" alt="Castle Map">
+      </div>
+      <div class="g-item">
+        <img src="https://vignette.wikia.nocookie.net/sengokubasara/images/9/90/SB4-screenshot3.jpg/revision/latest?cb=20130510103608" alt="Combat Screenshot">
+      </div>
+      <div class="g-item">
+        <img src="https://i.pinimg.com/originals/93/94/a3/9394a362700e47087754b2d3e75a611c.jpg" alt="Masamune vs Yukimura">
+      </div>
+      <div class="g-item">
+        <img src="https://images3.alphacoders.com/202/202357.jpg" alt="Sword Art">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section id="features" style="background:var(--dark);padding:5rem 0;border-top:1px solid rgba(212,160,23,.08);">
+  <div class="container">
+    <h2 class="section-heading reveal">Fitur Unggulan</h2>
+    <p class="section-sub reveal">Kenapa Sengoku Basara Luar Biasa</p>
+    <div class="divider-sword reveal"><i class="fas fa-dragon"></i></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+        <div class="feat-box">
+          <div class="feat-icon"><i class="fas fa-users"></i></div>
+          <h6>40+ Karakter Unik</h6>
+          <p>Setiap karakter memiliki gaya bertarung, cerita, dan kepribadian yang benar-benar berbeda satu sama lain.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+        <div class="feat-box">
+          <div class="feat-icon"><i class="fas fa-bolt"></i></div>
+          <h6>Aksi Serba Cepat</h6>
+          <p>Gameplay hack-and-slash intens yang memungkinkan combo ribuan musuh sekaligus dalam satu arena epik.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+        <div class="feat-box">
+          <div class="feat-icon"><i class="fas fa-music"></i></div>
+          <h6>Soundtrack Legendaris</h6>
+          <p>OST rock epik yang memadukan heavy metal dengan nuansa tradisional Jepang yang memukau jiwa.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-4">
+        <div class="feat-box">
+          <div class="feat-icon"><i class="fas fa-trophy"></i></div>
+          <h6>Cerita yang Epik</h6>
+          <p>Kisah rivalitas dan persahabatan antar warlord yang dramatis dan penuh kejutan di setiap babaknya.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <div class="container reveal">
+    <h2>Bergabunglah dalam Pertempuran!</h2>
+    <p>Daftarkan klanmu sekarang dan jadilah bagian dari legenda Sengoku. Hanya yang terkuat yang akan bertahan dan dikenang sepanjang masa.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="#" class="btn btn-basara" style="font-size:.9rem;padding:1rem 2.8rem;">
+        <i class="fas fa-fist-raised me-2"></i>Gabung Sekarang
+      </a>
+      <a href="#characters" class="btn btn-basara-outline" style="font-size:.9rem;padding:1rem 2.8rem;">
+        <i class="fas fa-scroll me-2"></i>Pelajari Lebih Lanjut
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">SENGOKU<span>BASARA</span></div>
+        <p style="line-height:1.8;font-size:.95rem;">
+          Website fanpage Sengoku Basara — proyek tugas Pengembangan Web kelompok kami. Dibuat dengan semangat bushido dan kecintaan pada game legendaris Capcom.
+        </p>
+        <div class="mt-3">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Navigasi</h5>
+        <ul class="list-unstyled" style="line-height:2.4;">
+          <li><a href="#about">Home</a></li>
+          <li><a href="#characters">Characters</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h5>Kontak Kami</h5>
+        <p><i class="fas fa-phone me-2" style="color:var(--gold);"></i>0821-55048196</p>
+        <p class="mt-2"><i class="fas fa-envelope me-2" style="color:var(--gold);"></i>basara@kelompok.ac.id</p>
+        <p class="mt-2">
+          <i class="fas fa-map-marker-alt me-2" style="color:var(--gold);"></i>
+          Jl. Anggrek, Geblagan, Tamantirto,<br>
+          Kec. Kasihan, Kab. Bantul,<br>
+          D.I. Yogyakarta 55183
+        </p>
+      </div>
+      <div class="col-lg-3">
+        <h5>Anggota Kelompok</h5>
+        <ul class="list-unstyled" style="line-height:2.4;">
+          <li><i class="fas fa-user me-2" style="color:var(--gold);font-size:.75rem;"></i>Anggota 1 — NIM</li>
+          <li><i class="fas fa-user me-2" style="color:var(--gold);font-size:.75rem;"></i>Anggota 2 — NIM</li>
+          <li><i class="fas fa-user me-2" style="color:var(--gold);font-size:.75rem;"></i>Anggota 3 — NIM</li>
+          <li><i class="fas fa-user me-2" style="color:var(--gold);font-size:.75rem;"></i>Anggota 4 — NIM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; 2024 &nbsp;·&nbsp; Sengoku Basara Fan Project &nbsp;·&nbsp; Tugas Pengembangan Web &nbsp;·&nbsp; UMY &nbsp;·&nbsp; All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
